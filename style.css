@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --Moderate-violet: hsl(263, 55%, 52%);
+  --Very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --Very-dark-blackish-blue: hsl(219, 29%, 14%);
+  --White: hsl(0, 0%, 100%);
+  --Light-gray: hsl(0, 0%, 81%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+}
+
+
+
+body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  background-color: var(--light-grayish-blue);
+  font-size: 12px;
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+}
+
+/* styler lite skjerm først */
+
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(auto-fit, minmax(266px, 1fr));
+  grid-template-areas:
+    "card-1"
+    "card-2"
+    "card-3"
+    "card-4"
+    "card-5";
+  gap: 16px;
+  margin: 16px;
+  max-width: 1100px;
+}
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+
+.card {
+  border-radius: 8px;
+  padding: 24px 32px;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid hsla(210, 46%, 95%, 0.5);
+  color: white;
+
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+/* Card Header */
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.card__header .avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--border-clr); /* definerer en variabel her, som jeg gir forskjellige verdier for forskjellige cards */
+}
+
+.card__header .text h2 {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.card__header .text p {
+  font-weight: 300;
+  margin-top: 4px;
+  opacity: 0.5;
+}
+
+/* Card Body */
+.card__body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 0px;
+}
+
+.card__body p {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color: var(--clr);
+  opacity: 0.7;
+}
+
+/* ============================================
+   Ulike CARD 
+   ============================================ */
+
+.card-1 {
+  color: var(--White);
+  background-color: var(--Moderate-violet);
+  --border-clr: var(--White); /* endrer variabel */
+  background-image: url(images/bg-pattern-quotation.svg);
+  background-repeat: no-repeat;
+  background-position-y: 0;
+  background-position-x: 80%;
+
+  grid-area: card-1;
+}
+
+.card-2 {
+  background-color: var(--Very-dark-grayish-blue);
+  --border-clr: var(--White);
+  grid-area: card-2;
+
+}
+
+.card-3 {
+  color: var(--Very-dark-grayish-blue);
+  background-color: var(--White);
+  --border-clr: var(--Moderate-violet);
+  grid-area: card-3;
+
+}
+
+.card-4 {
+  background-color: var(--Very-dark-blackish-blue);
+  --border-clr: var(--White);
+  grid-area: card-4;
+
+}
+
+.card-5 {
+  color: var(--Very-dark-grayish-blue);
+  background-color: var(--White);
+  --border-clr: hsl(217, 19%, 35%, 0.5);
+  grid-area: card-5;
+
+}
+
+/* ============================================
+Større og større skjerm
+============================================ */
+
+@media (min-width: 600px) {
+  main {
+    padding: 64px 62px;
+  }
+
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(auto-fit, minmax(266px, 1fr));
+    grid-template-areas:
+      "card-1 card-1"
+      "card-2 card-3"
+      "card-4 card-4"
+      "card-5 card-5";
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(auto-fit, minmax(266px, 1fr));
+
+    grid-template-areas:
+      "card-1 card-1 card-2"
+      "card-3 card-4 card-4"
+      "card-5 card-5 card-5";
+  }
+}
+
+@media (min-width: 968px) {
+  .container {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(auto-fit, minmax(266px, 1fr));
+    grid-template-areas:
+      "card-1 card-1 card-2 card-5"
+      "card-3 card-4 card-4 card-5";
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    gap: 32px;
+  }
+}
